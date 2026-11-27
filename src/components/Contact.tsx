@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, CheckCircle2, AlertCircle, Copy, Check, MessageSquare } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle2, AlertCircle, Copy, Check, MessageSquare } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -83,7 +83,7 @@ export const Contact: React.FC = () => {
             <div className="p-8 rounded-2xl bg-white/[0.02] border border-white/10 space-y-6">
               <h3 className="text-xl font-bold text-white">Let's Connect</h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                I am actively seeking software engineering internships, research roles, and technical collaborations. Feel free to reach out via email or connect with me on LinkedIn and GitHub.
+                I am actively seeking software engineering internships, research roles, and technical collaborations. Feel free to reach out via direct email, phone, or connect with me on LinkedIn and GitHub.
               </p>
 
               {/* Direct Email Card */}
@@ -93,19 +93,40 @@ export const Contact: React.FC = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-400 font-medium">Direct Email</div>
-                    <div className="text-xs sm:text-sm font-semibold text-white truncate max-w-[200px] sm:max-w-none">
+                    <div className="text-[11px] text-slate-400 font-medium">Academic / Direct Email</div>
+                    <div className="text-xs sm:text-sm font-semibold text-white font-mono truncate max-w-[200px] sm:max-w-none">
                       {personalInfo.contact.email}
                     </div>
                   </div>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
                   title="Copy email address"
                 >
                   {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
+              </div>
+
+              {/* Direct Phone Card */}
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-400 font-medium">Contact Number</div>
+                    <div className="text-xs sm:text-sm font-semibold text-white font-mono">
+                      +91 {personalInfo.contact.phone}
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href={`tel:${personalInfo.contact.phone}`}
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 transition-colors"
+                >
+                  Call
+                </a>
               </div>
 
               {/* Social Channels */}
@@ -123,7 +144,7 @@ export const Contact: React.FC = () => {
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">LinkedIn Profile</div>
                       <div className="text-xs sm:text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
-                        linkedin.com/in/rohita-sathish
+                        LinkedIn / Rohita S
                       </div>
                     </div>
                   </div>
@@ -145,7 +166,7 @@ export const Contact: React.FC = () => {
                     <div>
                       <div className="text-[11px] text-slate-400 font-medium">GitHub Profile</div>
                       <div className="text-xs sm:text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
-                        github.com/rohita-sathish
+                        GitHub / Rohita S
                       </div>
                     </div>
                   </div>

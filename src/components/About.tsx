@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Brain, Target, Compass, Cpu, Sparkles } from 'lucide-react';
+import { Layers, Brain, Target, Compass, Cpu, Sparkles, Code2, Award } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export const About: React.FC = () => {
@@ -16,7 +16,7 @@ export const About: React.FC = () => {
             About Me
           </h2>
           <p className="mt-3 text-slate-400 max-w-xl text-sm sm:text-base">
-            Engineering foundation, practical software craftsmanship, and active exploration in intelligent computing.
+            Engineering foundation at Sri Eshwar College of Engineering, practical software craftsmanship, and active exploration in intelligent computing.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export const About: React.FC = () => {
                   Primary Interest
                 </span>
                 <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                  Focusing on responsive user interfaces, robust backend APIs, database architecture, and cohesive user experiences.
+                  Focusing on responsive user interfaces, robust backend REST APIs, JWT authentication, and MongoDB/SQL database architecture.
                 </p>
               </div>
 
@@ -72,13 +72,29 @@ export const About: React.FC = () => {
                   Secondary Interest
                 </span>
                 <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                  Exploring machine learning models, predictive pipelines, and automated intelligence to augment digital applications.
+                  Exploring multi-agent AI systems, Generative AI, LLMs, and predictive models through research at NIELIT Calicut.
                 </p>
+              </div>
+            </div>
+
+            {/* Coding Profiles & Problem Solving from Resume */}
+            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10">
+              <div className="flex items-center gap-2 mb-4">
+                <Code2 className="w-4 h-4 text-emerald-400" />
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider">Coding & Problem Solving Profiles</h4>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {personalInfo.codingProfiles.map((cp) => (
+                  <div key={cp.platform} className="p-4 rounded-xl bg-[#090d16] border border-white/10 flex flex-col justify-between">
+                    <span className="text-xs font-semibold text-indigo-300">{cp.platform}</span>
+                    <span className="text-sm font-bold text-white mt-1">{cp.stat}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Quick Facts / Recruiter Snapshot Card - 5 Columns */}
+          {/* Quick Facts / Candidate Snapshot Card - 5 Columns */}
           <div className="lg:col-span-5 space-y-6">
             <div className="p-6 rounded-2xl bg-[#0d1322] border border-white/10 shadow-xl relative">
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -87,7 +103,7 @@ export const About: React.FC = () => {
                   <span className="text-xs font-bold text-white uppercase tracking-wider">Candidate Snapshot</span>
                 </div>
                 <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-medium">
-                  Verified Data
+                  Verified Resume
                 </span>
               </div>
 
@@ -97,64 +113,71 @@ export const About: React.FC = () => {
                   <div className="text-white font-medium text-base mt-0.5">{personalInfo.name}</div>
                 </div>
 
+                <div>
+                  <div className="text-slate-400 text-xs">College Institution</div>
+                  <div className="text-white font-semibold mt-0.5">{personalInfo.education.institution}</div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <div className="text-slate-400 text-xs">Degree Program</div>
                     <div className="text-white font-medium mt-0.5">{personalInfo.education.degree}</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-xs">Major / Discipline</div>
-                    <div className="text-indigo-300 font-semibold mt-0.5">{personalInfo.education.branch}</div>
+                    <div className="text-slate-400 text-xs">Academic Performance</div>
+                    <div className="text-emerald-400 font-bold mt-0.5">{personalInfo.education.cgpa}</div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-slate-400 text-xs">Current Standing</div>
-                  <div className="text-white font-medium mt-0.5">
-                    {personalInfo.education.status} • <span className="text-indigo-400">{personalInfo.education.yearSemester}</span>
+                  <div className="text-slate-400 text-xs">Discipline & Standing</div>
+                  <div className="text-indigo-300 font-medium mt-0.5">
+                    {personalInfo.education.branch} • <span className="text-white font-semibold">{personalInfo.education.yearSemester}</span>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-white/10">
                   <div className="text-slate-400 text-xs">Active Research Role</div>
                   <div className="text-white font-semibold mt-1 flex items-center gap-2">
-                    <span>{personalInfo.internship.role}</span>
+                    <span>{personalInfo.internships[0].role}</span>
                     <span className="text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                      {personalInfo.internship.organization}
+                      {personalInfo.internships[0].organization}
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-                    Exploring practical applications of AI/ML through research methodologies and real-world experiments.
+                    Literature review, model development, experimental evaluation; targeting IEEE publication.
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-white/10">
-                  <div className="text-slate-400 text-xs">Notable Achievement</div>
+                  <div className="text-slate-400 text-xs">Major Hackathon Honor</div>
                   <div className="text-amber-300 font-medium mt-1 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Runner-Up – HackBattel-2026 (VIT Vellore)</span>
+                    <span>Runners-Up – Hackbattle 26 (350+ teams)</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Work Ethic / Core Principles */}
+            {/* Certifications Snapshot from Resume */}
             <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Key Mindset</h4>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
-                  <span>Strong passion for clean, modular, and maintainable software architecture.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0" />
-                  <span>Continuous learner actively tracking evolutions in modern web & AI tools.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
-                  <span>Team player with proven competitive hackathon experience and execution under pressure.</span>
-                </li>
-              </ul>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+                <Award className="w-4 h-4 text-amber-400" />
+                <span>Verified Certifications</span>
+              </h4>
+              <div className="space-y-2.5">
+                {personalInfo.certifications.map((cert) => (
+                  <div key={cert.title} className="p-2.5 rounded-lg bg-white/[0.02] border border-white/5 flex items-center justify-between text-xs">
+                    <div>
+                      <div className="text-white font-medium">{cert.title}</div>
+                      <div className="text-[11px] text-slate-400">{cert.issuer}</div>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-indigo-300 font-mono">
+                      {cert.year}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

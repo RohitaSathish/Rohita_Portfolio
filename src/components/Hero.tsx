@@ -1,5 +1,11 @@
 import React from 'react';
-import { ArrowRight, Download, Sparkles, FolderGit2, ChevronDown } from 'lucide-react';
+import { 
+  ArrowRight, 
+  Sparkles, 
+  FolderGit2, 
+  ChevronDown, 
+  FileText 
+} from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 interface HeroProps {
@@ -16,7 +22,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
 
       <div className="relative max-w-5xl mx-auto w-full text-center z-10 flex flex-col items-center">
         {/* Availability Status Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs sm:text-sm font-medium mb-8 backdrop-blur-md animate-fade-in hover:bg-indigo-500/15 transition-colors cursor-default">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs sm:text-sm font-medium mb-8 backdrop-blur-md hover:bg-indigo-500/15 transition-colors cursor-default">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -28,7 +34,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
         <div className="relative mb-6">
           <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-indigo-500 via-violet-500 to-sky-400 shadow-xl shadow-indigo-500/20">
             <div className="w-full h-full rounded-full bg-[#0d1322] border-2 border-[#090d16] flex items-center justify-center overflow-hidden relative group">
-              {/* Monogram / Placeholder image representation */}
               <div className="flex flex-col items-center justify-center text-center">
                 <span className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-indigo-200 to-violet-300 bg-clip-text text-transparent">
                   RS
@@ -37,16 +42,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
                   Portfolio
                 </span>
               </div>
-              {/* Overlay hint */}
               <div className="absolute inset-0 bg-indigo-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-[10px] text-white font-medium p-1 text-center">
-                Rohita Sathish
+                Rohita S
               </div>
             </div>
           </div>
           {/* NIELIT Badge Overlay */}
           <div className="absolute -bottom-2 -right-2 bg-[#111827] border border-white/10 rounded-full px-2.5 py-1 shadow-lg flex items-center gap-1.5 text-[10px] text-slate-300">
             <Sparkles className="w-3 h-3 text-amber-400" />
-            <span className="font-semibold text-white">NIELIT</span> Intern
+            <span className="font-semibold text-white">NIELIT</span> Calicut
           </div>
         </div>
 
@@ -58,8 +62,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
           </span>
         </h1>
 
-        {/* Role & Internship Summary */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium text-slate-300 mb-6 max-w-2xl">
+        {/* Role & Academic Summary */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium text-slate-300 mb-6 max-w-3xl">
           <span className="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-indigo-300">
             Full Stack Developer (Primary)
           </span>
@@ -69,14 +73,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
           </span>
           <span className="text-slate-600">•</span>
           <span className="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-emerald-300">
-            BE CSE (3rd Year, 5th Sem)
+            Sri Eshwar College of Engineering (7.22 CGPA)
           </span>
         </div>
 
-        {/* Short Recruiter Friendly Pitch */}
+        {/* Short Recruiter Pitch */}
         <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto leading-relaxed mb-8">
-          Crafting modern, responsive web systems and exploring practical artificial intelligence solutions. Currently pursuing an{' '}
-          <span className="text-white font-semibold">AIML Research Internship at NIELIT</span>, researching algorithmic models and practical applications.
+          Crafting modern, responsive full-stack applications with MERN & SQL, and exploring multi-agent AI and machine learning systems. Currently a{' '}
+          <span className="text-white font-semibold">Research Intern – AIML at NIELIT Calicut</span> preparing an IEEE-targeted research publication.
         </p>
 
         {/* Action Buttons */}
@@ -92,34 +96,34 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
 
           <button
             onClick={onOpenResumeModal}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all duration-200 active:scale-[0.98] hover:text-white cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 hover:border-indigo-500/60 rounded-xl transition-all duration-200 active:scale-[0.98] cursor-pointer shadow-lg shadow-indigo-600/10"
           >
-            <Download className="w-4 h-4 text-indigo-400" />
-            <span>Download Resume</span>
+            <FileText className="w-4 h-4 text-indigo-400" />
+            <span>View & Download Resume PDF</span>
           </button>
         </div>
 
-        {/* Quick Highlights Strip */}
+        {/* Quick Highlights Strip from Verified Resume */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-14 w-full max-w-3xl pt-8 border-t border-white/10">
           <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div className="text-indigo-400 text-xs font-semibold uppercase tracking-wider">Academics</div>
-            <div className="text-white text-sm font-bold mt-1">BE CSE</div>
-            <div className="text-slate-400 text-[11px]">3rd Year (Sem 5)</div>
+            <div className="text-indigo-400 text-xs font-semibold uppercase tracking-wider">Education</div>
+            <div className="text-white text-sm font-bold mt-1">Sri Eshwar</div>
+            <div className="text-slate-400 text-[11px]">BE CSE (7.22 CGPA)</div>
           </div>
           <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
             <div className="text-violet-400 text-xs font-semibold uppercase tracking-wider">Research</div>
-            <div className="text-white text-sm font-bold mt-1">NIELIT Intern</div>
-            <div className="text-slate-400 text-[11px]">AIML Exploration</div>
+            <div className="text-white text-sm font-bold mt-1">NIELIT Calicut</div>
+            <div className="text-slate-400 text-[11px]">AIML Intern</div>
           </div>
           <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div className="text-amber-400 text-xs font-semibold uppercase tracking-wider">Recognition</div>
-            <div className="text-white text-sm font-bold mt-1">Runner-Up</div>
-            <div className="text-slate-400 text-[11px]">HackBattel-2026</div>
+            <div className="text-amber-400 text-xs font-semibold uppercase tracking-wider">Hackathon</div>
+            <div className="text-white text-sm font-bold mt-1">Runners-Up</div>
+            <div className="text-slate-400 text-[11px]">Hackbattle 26 (350+ teams)</div>
           </div>
           <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-            <div className="text-emerald-400 text-xs font-semibold uppercase tracking-wider">Tech Focus</div>
-            <div className="text-white text-sm font-bold mt-1">Full Stack</div>
-            <div className="text-slate-400 text-[11px]">& Intelligent Systems</div>
+            <div className="text-emerald-400 text-xs font-semibold uppercase tracking-wider">Problem Solving</div>
+            <div className="text-white text-sm font-bold mt-1">1150+ Solved</div>
+            <div className="text-slate-400 text-[11px]">SkillRack & LeetCode</div>
           </div>
         </div>
 

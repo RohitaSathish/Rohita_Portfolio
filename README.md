@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# Rohita Sathish – Modern Personal Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal portfolio website for **Rohita Sathish**, Full Stack Developer, AI/ML Enthusiast, and AIML Research Intern at NIELIT.
 
-Currently, two official plugins are available:
+Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Lucide Icons**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🌟 Highlights & Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Modern Minimalist Aesthetic**: Deep dark navy/charcoal background (`#090D16`), subtle indigo-violet ambient lighting, and glassmorphism elements.
+- **Accurate Profile Representation**:
+  - **Academic Background**: BE in Computer Science and Engineering (3rd Year, 5th Semester). *Accurate core CSE representation.*
+  - **Primary Specialization**: Full Stack Development.
+  - **Secondary Focus**: Artificial Intelligence & Machine Learning.
+  - **Current Research Role**: AIML Research Intern at NIELIT.
+  - **Accomplishment Spotlight**: Runner-Up at **HackBattel-2026** (VIT Vellore), Top 5 Finalist at BuiltWithAI Hackathon (Presidency University), and TravelVerse AI at AgentVerse.
+- **Featured Projects**:
+  1. **Hemora** – Healthcare data management web application.
+  2. **E-Commerce Pharmacy** – Complete MERN stack digital pharmacy platform.
+  3. **AgroClimate** – AI/ML crop prediction and agricultural assistant.
+  4. **Fintech** – Finance & expense analytics tracker.
+  5. **Project Report Transparency** – Collaborative student project accountability platform.
+- **Interactive Modals**:
+  - Dynamic **Project Preview Modal** with architecture specs and demo links.
+  - **Curriculum Vitae / Resume Viewer & PDF Export Modal**.
+- **Validated Contact Form**:
+  - Live client validation with direct message preparation and mailto fallback.
+  - One-click email copy button with visual feedback.
+- **Decoupled Architecture**: All data (projects, skills, achievements, education) is centralized in [`src/data/portfolioData.ts`](src/data/portfolioData.ts) for effortless maintenance.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## 🚀 Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone or navigate to the repository folder
+cd Rohita_portfolio
+
+# Install dependencies
+npm install
+
+# Start local development server
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Visit `http://localhost:5173` in your browser.
+
+### Building for Production / Vercel / Netlify
+
+```bash
+npm run build
+```
+
+The output will be generated inside the `dist/` directory, ready for 1-click deployment on **Vercel**, **Netlify**, or **GitHub Pages**.
